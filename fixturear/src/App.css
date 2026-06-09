@@ -1,0 +1,311 @@
+/* ── FixtureAR — Global Responsive CSS ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,155,0.4); border-radius: 3px; }
+
+/* ── Responsive Sidebar Pattern ── */
+.fixar-sidebar {
+  width: 200px;
+  min-height: calc(100vh - 64px);
+  position: fixed;
+  top: 64px;
+  left: 0;
+  padding: 1.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 160;
+  overflow-y: auto;
+  transition: transform 0.25s ease;
+}
+.fixar-main {
+  margin-left: 200px;
+  padding: 5rem 2rem 2rem;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .fixar-sidebar {
+    transform: translateX(-100%);
+  }
+  .fixar-sidebar.open {
+    transform: translateX(0);
+  }
+  .fixar-main {
+    margin-left: 0 !important;
+    padding: 4.5rem 1rem 2rem !important;
+  }
+  .fixar-hide-mobile { display: none !important; }
+  .fixar-show-mobile { display: block !important; }
+}
+@media (min-width: 768px) {
+  .fixar-sidebar { transform: translateX(0) !important; }
+  .fixar-hamburger { display: none !important; }
+  .fixar-overlay { display: none !important; }
+  .fixar-show-mobile { display: none !important; }
+}
+
+/* ── Hamburger ── */
+.fixar-hamburger {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+/* ── Overlay ── */
+.fixar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 155;
+}
+
+/* ── Modal bottom-sheet on mobile ── */
+.fixar-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 300;
+  padding: 0;
+}
+.fixar-modal {
+  background: white;
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.25);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (min-width: 480px) {
+  .fixar-modal-bg {
+    align-items: center;
+    padding: 1rem;
+  }
+  .fixar-modal {
+    border-radius: 20px;
+    max-width: 560px;
+    max-height: 90vh;
+  }
+}
+
+/* ── Grid utilities ── */
+.fixar-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.fixar-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.fixar-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 600px) {
+  .fixar-grid-2 { grid-template-columns: 1fr !important; }
+  .fixar-grid-3 { grid-template-columns: 1fr 1fr !important; }
+  .fixar-grid-4 { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 380px) {
+  .fixar-grid-3 { grid-template-columns: 1fr !important; }
+}
+
+/* ── Tables ── */
+.fixar-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.fixar-table-wrap table {
+  min-width: 500px;
+}
+
+/* ── Touch-friendly buttons ── */
+button, [role="button"] {
+  touch-action: manipulation;
+  min-height: 36px;
+}
+@media (max-width: 767px) {
+  button, [role="button"] {
+    min-height: 42px;
+  }
+}
+
+/* ── Input sizes ── */
+input, select, textarea {
+  font-size: 16px !important; /* Prevents iOS zoom */
+}
+@media (min-width: 768px) {
+  input, select, textarea {
+    font-size: inherit !important;
+  }
+}
+
+/* ── Safe areas for notch phones ── */
+.fixar-navbar {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.fixar-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Typography scale ── */
+@media (max-width: 767px) {
+  h1 { font-size: 1.5rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  .fixar-hero-title { font-size: 2.2rem !important; }
+}
+
+/* ── Flex wrap helpers ── */
+.fixar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.fixar-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ── Cards ── */
+.fixar-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #e8f0ec;
+  padding: 1rem;
+}
+
+/* ── Animate ── */
+@keyframes fixar-fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fixar-fade-in { animation: fixar-fadeIn 0.3s ease forwards; }
+
+/* ── Coin flip effect (HomePage) ── */
+.coin-flip-letter {
+  display: inline-block;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  animation: coinFlip 3s ease-in-out infinite;
+  transform-origin: center;
+  transform-style: preserve-3d;
+  color: white;
+}
+@keyframes coinFlip {
+  0%   { transform: perspective(400px) rotateY(0deg);    color: white; }
+  30%  { transform: perspective(400px) rotateY(90deg);   color: transparent; }
+  50%  { transform: perspective(400px) rotateY(180deg);  color: #00e5a0; }
+  80%  { transform: perspective(400px) rotateY(270deg);  color: transparent; }
+  100% { transform: perspective(400px) rotateY(360deg);  color: white; }
+}
+@media (max-width: 480px) {
+  .coin-flip-letter { font-size: 1.8rem; }
+}
+
+/* ── Responsive Navbar ── */
+.fixar-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  z-index: 100;
+}
+@media (max-width: 380px) {
+  .fixar-nav { padding: 0 0.75rem; }
+}
+
+/* ── Action button row ── */
+.fixar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .fixar-actions { flex-direction: column; }
+  .fixar-actions button { width: 100%; }
+}
+
+/* ── Stats grid ── */
+.fixar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 480px) {
+  .fixar-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Horizontal scroll for filters ── */
+.fixar-filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.fixar-filter-row::-webkit-scrollbar { display: none; }
+.fixar-filter-row > * { flex-shrink: 0; }
+
+/* ── Mundial bracket scroll ── */
+.fixar-bracket {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Image responsive ── */
+img { max-width: 100%; height: auto; }
+
+/* ── Form responsive ── */
+.fixar-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 500px) {
+  .fixar-form-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Section padding ── */
+.fixar-section {
+  padding: 1.75rem;
+}
+@media (max-width: 480px) {
+  .fixar-section { padding: 1.25rem 1rem; }
+}
