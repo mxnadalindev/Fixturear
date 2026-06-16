@@ -176,8 +176,8 @@ input, select, textarea {
 
 /* ── Typography scale ── */
 @media (max-width: 767px) {
-  h1 { font-size: 1.5rem !important; }
-  h2 { font-size: 1.25rem !important; }
+  .fixar-h1 { font-size: 1.5rem !important; }
+  .fixar-h2 { font-size: 1.25rem !important; }
   .fixar-hero-title { font-size: 2.2rem !important; }
 }
 
