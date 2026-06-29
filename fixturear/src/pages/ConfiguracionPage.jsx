@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useDarkMode } from "../ThemeContext";
 import Layout from "./Layout";
 
-function PrivacidadToggle({ torneo, border, text, subtext }) {
+function PrivacidadToggle({ torneo, border, text, subtext, bg }) {
   const [publico,   setPublico]   = useState(torneo.publico !== false);
   const [guardando, setGuardando] = useState(false);
   const toggle = async () => {
@@ -17,7 +17,7 @@ function PrivacidadToggle({ torneo, border, text, subtext }) {
     setGuardando(false);
   };
   return (
-    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:"#f8faf9",borderRadius:"10px",border:`1px solid ${border}`}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:bg||"#f8faf9",borderRadius:"10px",border:`1px solid ${border}`}}>
       <div>
         <div style={{color:text,fontWeight:600,fontSize:"0.9rem"}}>{torneo.nombre}</div>
         <div style={{color:publico?"#00e5a0":subtext,fontSize:"0.75rem",marginTop:"2px"}}>{publico?"🌐 Público — el link funciona":"🔒 Privado — link desactivado"}</div>
@@ -34,10 +34,11 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
   const navigate = useNavigate();
   const { darkMode, setDarkMode } = useDarkMode();
 
-  const card    = "white";
-  const border  = "#e8f0ec";
-  const text    = "#0d1f18";
-  const subtext = "#94a39b";
+  const card    = darkMode ? "#13131f" : "white";
+  const border  = darkMode ? "#2a2a3d" : "#e8f0ec";
+  const text    = darkMode ? "#f0f0ff" : "#0d1f18";
+  const subtext = darkMode ? "#6b6b8a" : "#94a39b";
+  const bg      = darkMode ? "#0d0d1a" : "#f8faf9";
 
   const [nombre,           setNombre]           = useState(user?.displayName||"");
   const [guardandoNombre,  setGuardandoNombre]  = useState(false);
@@ -172,7 +173,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
 
   return (
     <Layout user={user} rol={rol}>
-      <div style={{minHeight:"100vh",background:"#f8faf9"}}>
+      <div style={{minHeight:"100vh",background:bg,transition:"background .3s"}}>
 
         <div style={{marginBottom:"2rem"}}>
           <h1 style={{fontWeight:800,fontSize:"1.8rem",color:text,marginBottom:"4px"}}>⚙️ Configuración</h1>
@@ -243,7 +244,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
                       <button onClick={()=>setTorneoEditando(null)} style={{padding:"10px 14px",background:"#e8f0ec",border:`1px solid ${border}`,borderRadius:"10px",cursor:"pointer",color:subtext,fontSize:"0.85rem"}}>✕</button>
                     </div>
                   ):(
-                    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:"#f8faf9",borderRadius:"10px",border:`1px solid ${border}`}}>
+                    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:bg,borderRadius:"10px",border:`1px solid ${border}`}}>
                       <span style={{color:text,fontWeight:600,fontSize:"0.9rem"}}>{t.nombre}</span>
                       <button onClick={()=>{setTorneoEditando(t.id);setNuevoNombreTorneo(t.nombre);}}
                         style={{padding:"6px 14px",background:"transparent",border:`1px solid ${border}`,borderRadius:"8px",cursor:"pointer",color:subtext,fontSize:"0.78rem"}}
@@ -265,7 +266,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
           <p style={{color:subtext,fontSize:"0.85rem",marginBottom:"1rem"}}>Controlá la visibilidad de cada torneo.</p>
           {torneos.length===0?<p style={{color:subtext,fontSize:"0.88rem"}}>No tenés torneos todavía.</p>:(
             <div style={{display:"flex",flexDirection:"column",gap:"10px"}}>
-              {torneos.map(t=><PrivacidadToggle key={t.id} torneo={t} border={border} text={text} subtext={subtext}/>)}
+              {torneos.map(t=><PrivacidadToggle key={t.id} torneo={t} border={border} text={text} subtext={subtext} bg={bg}/>)}
             </div>
           )}
         </div>
@@ -274,7 +275,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
         <div style={sectionStyle}>
           <div style={{fontWeight:700,fontSize:"1rem",color:text,marginBottom:"4px"}}>👤 Plan y Rol</div>
           <p style={{color:subtext,fontSize:"0.85rem",marginBottom:"1.25rem"}}>Tu cuenta actual y opciones de cambio de plan.</p>
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"14px 16px",background:"#f8faf9",borderRadius:"12px",border:`1px solid ${border}`,marginBottom:"12px"}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"14px 16px",background:bg,borderRadius:"12px",border:`1px solid ${border}`,marginBottom:"12px"}}>
             <div>
               <div style={{fontWeight:700,color:text,fontSize:"0.95rem"}}>{rol==="manager"?"🏆 Manager":"⚽ Jugador"}</div>
               <div style={{color:subtext,fontSize:"0.8rem",marginTop:"2px"}}>{rol==="manager"?"Podés crear torneos, fichas y partidos":"Podés unirte a partidos y explorar torneos"}</div>
@@ -285,7 +286,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
           </div>
           {rol==="manager"?(
             <div style={{display:"flex",gap:"10px"}}>
-              <div style={{flex:1,padding:"12px",background:"#f8faf9",borderRadius:"10px",border:`1px solid ${border}`}}>
+              <div style={{flex:1,padding:"12px",background:bg,borderRadius:"10px",border:`1px solid ${border}`}}>
                 <div style={{fontSize:"0.78rem",fontWeight:700,color:subtext,marginBottom:"4px"}}>PLAN ACTUAL</div>
                 <div style={{fontWeight:800,color:text}}>Manager $12.990/mes</div>
                 <div style={{fontSize:"0.78rem",color:subtext,marginTop:"2px"}}>Torneos ilimitados · Plantel · Estadísticas</div>
@@ -322,7 +323,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
             <p style={{color:subtext,fontSize:"0.85rem",marginBottom:"1rem"}}>Cancelá partidos programados que ya no se van a jugar.</p>
             <div style={{display:"flex",flexDirection:"column",gap:"8px"}}>
               {partidos.filter(p=>p.estado!=="Cancelado").map(p=>(
-                <div key={p.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:"#f8faf9",borderRadius:"10px",border:`1px solid ${border}`}}>
+                <div key={p.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:bg,borderRadius:"10px",border:`1px solid ${border}`}}>
                   <div>
                     <div style={{color:text,fontWeight:600,fontSize:"0.9rem"}}>{p.titulo||"Partido sin título"}</div>
                     <div style={{color:subtext,fontSize:"0.75rem",marginTop:"2px"}}>📅 {p.fecha} · ⏰ {p.hora} · {p.deporte}</div>
@@ -346,7 +347,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
             <p style={{color:subtext,fontSize:"0.85rem",marginBottom:"1rem"}}>Cancelá torneos activos. Los datos se conservan.</p>
             <div style={{display:"flex",flexDirection:"column",gap:"8px"}}>
               {torneos.filter(t=>t.estado!=="Cancelado").map(t=>(
-                <div key={t.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:"#f8faf9",borderRadius:"10px",border:`1px solid ${border}`}}>
+                <div key={t.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px",background:bg,borderRadius:"10px",border:`1px solid ${border}`}}>
                   <div>
                     <div style={{color:text,fontWeight:600,fontSize:"0.9rem"}}>{t.nombre}</div>
                     <div style={{color:subtext,fontSize:"0.75rem",marginTop:"2px"}}>{t.deporte} · {t.fechaInicio}</div>
@@ -438,7 +439,7 @@ export default function ConfiguracionPage({ user, rol, setUser, setPhotoURL }) {
                     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"8px"}}>
                       {[{label:"MercadoPago",icon:"💳"},{label:"Transferencia",icon:"🏦"},{label:"Efectivo",icon:"💵"},{label:"Otro medio",icon:"📱"}].map((m,i)=>(
                         <button key={i} onClick={()=>setPasoModal(2)}
-                          style={{padding:"12px",borderRadius:"10px",border:`1.5px solid ${border}`,background:"#f8faf9",cursor:"pointer",display:"flex",alignItems:"center",gap:"8px",color:text,fontWeight:600,fontSize:"0.85rem"}}>
+                          style={{padding:"12px",borderRadius:"10px",border:`1.5px solid ${border}`,background:bg,cursor:"pointer",display:"flex",alignItems:"center",gap:"8px",color:text,fontWeight:600,fontSize:"0.85rem"}}>
                           <span style={{fontSize:"1.2rem"}}>{m.icon}</span>{m.label}
                         </button>
                       ))}

@@ -30,13 +30,15 @@ const NAV_BG = 'rgba(13,34,51,0.97)';
 const SB_BG  = '#0d2233';
 
 export default function Layout({ user, rol, children }) {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate  = useNavigate();
+  const location  = useLocation();
   const { darkMode } = useDarkMode();
   const [open, setOpen] = useState(false);
 
   const esManager = rol === 'manager';
   const items     = esManager ? MENU_MANAGER : MENU_JUGADOR;
+
+  const bg = darkMode ? '#0d0d1a' : '#f8faf9';
 
   useEffect(()=>{ setOpen(false); }, [location.pathname]);
   useEffect(()=>{
@@ -48,7 +50,7 @@ export default function Layout({ user, rol, children }) {
   const logout = async ()=>{ await signOut(auth); navigate('/'); };
 
   return (
-    <div style={{ minHeight:'100vh', background:'#f8faf9', fontFamily:"'Inter',sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:bg, fontFamily:"'Inter',sans-serif", transition:'background 0.3s' }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
         *{box-sizing:border-box}
@@ -102,7 +104,7 @@ export default function Layout({ user, rol, children }) {
         }
         .fxni:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
         .fxni.active{background:rgba(0,229,160,.15);color:${ACCENT};font-weight:700;}
-        #fxmain{margin-left:220px;min-height:100vh;padding-top:64px;}
+        #fxmain{margin-left:220px;min-height:100vh;padding-top:64px;background:inherit;}
 
         @media(max-width:767px){
           #fxsb{transform:translateX(-100%);}
@@ -177,7 +179,7 @@ export default function Layout({ user, rol, children }) {
       {/* Sidebar */}
       <nav id="fxsb" className={open?'open':''} style={{background:SB_BG}}>
         <div style={{padding:'1.25rem .75rem 1rem',borderBottom:'1px solid rgba(255,255,255,.08)',textAlign:'center',marginBottom:6}}>
-          <div style={{width:50,height:50,borderRadius:'50%',overflow:'hidden',margin:'0 auto 8px',border:`2px solid rgba(0,229,160,.35)`,background:'rgba(0,229,160,.1)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <div style={{width:50,height:50,borderRadius:'50%',overflow:'hidden',margin:'0 auto 8px',border:'2px solid rgba(0,229,160,.35)',background:'rgba(0,229,160,.1)',display:'flex',alignItems:'center',justifyContent:'center'}}>
             {user?.photoURL
               ?<img src={user.photoURL} alt="perfil" style={{width:'100%',height:'100%',objectFit:'cover'}}/>
               :<span style={{fontSize:'1.3rem'}}>👤</span>}

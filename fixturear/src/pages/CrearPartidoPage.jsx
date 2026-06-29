@@ -3,6 +3,7 @@ import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { useNavigate } from 'react-router-dom';
 import Layout from './Layout';
+import { useDarkMode } from './../ThemeContext';
 import { EQUIPOS_MUNDIAL } from './MundialData';
 
 const DEPORTES_DISPONIBLES  = ['Fútbol 5','Fútbol 11'];
@@ -42,10 +43,16 @@ function ModalProximamente({deporte,onClose}) {
 
 export default function CrearPartidoPage({user,rol}) {
   const navigate = useNavigate();
-  const card    = 'white';
-  const border  = '#e8f0ec';
-  const text    = '#0d1f18';
-  const subtext = '#94a39b';
+  const { darkMode } = useDarkMode();
+  const bg      = darkMode ? '#0d0d1a' : '#f8faf9';
+  const card    = darkMode ? '#13131f' : 'white';
+  const border  = darkMode ? '#2a2a3d' : '#e8f0ec';
+  const text    = darkMode ? '#f0f0ff' : '#0d1f18';
+  const subtext = darkMode ? '#6b6b8a' : '#94a39b';
+  
+  
+  
+  
 
   const [form,         setForm]         = useState(EMPTY_FORM);
   const [errores,      setErrores]      = useState({});
@@ -113,7 +120,7 @@ export default function CrearPartidoPage({user,rol}) {
 
   if (exito) return(
     <Layout user={user} rol={rol}>
-      <div style={{minHeight:'100vh',background:'#f8faf9',display:'flex',alignItems:'center',justifyContent:'center',padding:'2rem'}}>
+      <div style={{minHeight:'100vh',background:bg,display:'flex',alignItems:'center',justifyContent:'center',padding:'2rem'}}>
         <div style={{background:card,borderRadius:'24px',padding:'3rem',maxWidth:'440px',width:'100%',textAlign:'center',boxShadow:'0 8px 40px rgba(0,0,0,0.15)',border:`1px solid ${border}`}}>
           <div style={{width:'72px',height:'72px',borderRadius:'50%',background:'rgba(0,229,160,0.15)',border:'2px solid #00e5a0',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'2rem',margin:'0 auto 1.5rem'}}>⚡</div>
           <h2 style={{fontWeight:800,fontSize:'1.5rem',marginBottom:'8px',color:text}}>¡Partido creado!</h2>
@@ -130,7 +137,7 @@ export default function CrearPartidoPage({user,rol}) {
 
   return(
     <Layout user={user} rol={rol}>
-      <div style={{minHeight:'100vh',background:'#f8faf9'}} translate="no">
+      <div style={{minHeight:'100vh',background:bg}} translate="no">
 
         <div style={{marginBottom:'1.5rem'}}>
           <h1 style={{fontWeight:800,fontSize:'1.8rem',color:text,marginBottom:'4px'}}>⚡ Crear Partido Rápido</h1>
